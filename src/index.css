@@ -125,7 +125,7 @@ body { font-family: var(--font-sans); color: var(--color-ink); }
   filter: drop-shadow(0 4px 0 rgba(0,0,0,.7));
 }
 
-/* ============ SISTEM TEMA — 6 tema (game + 5 baru) ============
+/* ============ SISTEM TEMA — 7 tema (game + 6 lain) ============
  *  Token per tema: --color-ink (teks & garis), --color-night /
  *  --color-nightdeep (latar gelap), --color-panel / --color-panel-glass
  *  (permukaan kartu gelap), aksen, dan font per tema. --color-parchment
@@ -314,6 +314,164 @@ body { font-family: var(--font-sans); color: var(--color-ink); }
 }
 [data-theme="solarized"] .bar-seg > i { background: #2aa198 !important; }
 
+/* CANVAS — design-tool canvas (referensi kelas-vibeui.my.id): tema TERANG
+ *  seperti game (tanpa kelas .dark). Fondasi hitam-putih + aksen mint,
+ *  pastel hanya aksen kecil, kartu flat berbingkai hairline, navbar pill
+ *  melayang, label mono teknis, frame seleksi di hero. Aturan karakter
+ *  dibungkus :not(.pro) supaya Mode PRO tetap meratakan. */
+[data-theme="canvas"] {
+  --color-ink: #101418;
+  --color-night: #f4f4f2;
+  --color-nightdeep: #ececea;
+  --color-panel: #ffffff;
+  --color-panel-glass: rgba(255, 255, 255, .85);
+  --color-terra: #ff6b4a;
+  --color-gold: #fbbf24;
+  --color-sage: #00b884;
+  --color-steel: #38bdf8;
+  --color-ochre: #f59e0b;
+  --color-grape: #a78bfa;
+  --color-candy: #f472b6;
+  --color-heart: #f43f5e;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-game: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+[data-theme="canvas"] .bg-world {
+  background-color: #fbfbf9;
+  background-image: radial-gradient(rgba(16, 20, 24, .09) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+}
+[data-theme="canvas"] .font-display { font-weight: 900; letter-spacing: -.02em; }
+[data-theme="canvas"] .title-chunky, [data-theme="canvas"] .title-chunky-blue {
+  background: none; -webkit-text-stroke: 0; filter: none;
+}
+[data-theme="canvas"] .title-chunky { color: var(--color-ink); }
+[data-theme="canvas"] .title-chunky-blue { color: #00a376; }
+[data-theme="canvas"] .hud, [data-theme="canvas"] .card-pixel,
+[data-theme="canvas"] .dialog-rpg {
+  background: #fff;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1px solid rgba(16, 20, 24, .12);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(16, 20, 24, .05);
+}
+[data-theme="canvas"] .btn-game {
+  background: #101418; color: #fff; border: none; border-radius: 999px;
+  box-shadow: none; text-transform: none; letter-spacing: 0;
+  padding: .85rem 1.4rem;
+  transition: box-shadow .25s ease, transform .15s ease;
+}
+[data-theme="canvas"] .btn-green, [data-theme="canvas"] .btn-red { background: #00b884; }
+[data-theme="canvas"] .btn-blue { background: #0ea5e9; }
+[data-theme="canvas"] .btn-yellow { background: #fde68a; color: #101418; }
+[data-theme="canvas"] .btn-grey { background: #e7e7e4; color: #101418; }
+[data-theme="canvas"] .btn-pink { background: #f472b6; }
+[data-theme="canvas"] .btn-night { background: #101418; }
+[data-theme="canvas"]:not(.pro) .btn-game:hover {
+  filter: none;
+  box-shadow: -8px 8px 22px -8px rgba(244, 114, 182, .8),
+    0 10px 22px -8px rgba(251, 191, 36, .8),
+    8px 8px 22px -8px rgba(56, 189, 248, .8);
+}
+[data-theme="canvas"] .btn-game:active { transform: translateY(1px); box-shadow: none; }
+[data-theme="canvas"] .chip {
+  background: #f4f4f2; border: 1px solid rgba(16, 20, 24, .14);
+  box-shadow: none; font-family: var(--font-mono); font-size: .68rem;
+  letter-spacing: .06em; text-transform: uppercase; padding: .25rem .65rem;
+}
+[data-theme="canvas"] .bar-seg { height: 8px; border: none; background: #ececea; }
+[data-theme="canvas"] .bar-seg > i { background: #00b884 !important; }
+[data-theme="canvas"] .section-badge {
+  background: #fff; border: 1px solid rgba(16, 20, 24, .14);
+  box-shadow: none; border-radius: 14px; color: #00a376;
+}
+[data-theme="canvas"] .section-divider { background: #00b884; border: none; height: 4px; width: 72px; }
+[data-theme="canvas"] .hero-cloud { display: none; }
+[data-theme="canvas"] .hero-avatar {
+  background: linear-gradient(135deg, #bae6fd 0%, #ddd6fe 55%, #fbcfe8 100%) !important;
+  color: #101418; border: 1px solid rgba(16, 20, 24, .12);
+}
+[data-theme="canvas"] .hero-badge {
+  background: #fff; border: 1px solid rgba(16, 20, 24, .14); box-shadow: none;
+  font-family: var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+}
+[data-theme="canvas"] .hero-social, [data-theme="canvas"] .hero-stat {
+  background: #fff; border: 1px solid rgba(16, 20, 24, .12); box-shadow: none;
+}
+/* Navbar pill melayang khas design tool. */
+[data-theme="canvas"]:not(.pro) .site-header {
+  top: 10px;
+  width: calc(100% - 24px);
+  max-width: 72rem;
+  margin: 10px auto 0;
+  border: 1px solid rgba(16, 20, 24, .12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .86);
+  box-shadow: 0 8px 30px rgba(16, 20, 24, .08);
+}
+[data-theme="canvas"]:not(.pro) .site-header-open { border-radius: 26px; }
+[data-theme="canvas"] .nav-chip {
+  border: 1px solid rgba(16, 20, 24, .16); box-shadow: none; border-radius: 999px;
+}
+[data-theme="canvas"] .mobile-menu { border-top: 1px solid rgba(16, 20, 24, .1); background: transparent; }
+[data-theme="canvas"] .theme-menu {
+  background: #fff; border: 1px solid rgba(16, 20, 24, .12);
+  border-radius: 18px; box-shadow: 0 16px 40px rgba(16, 20, 24, .14);
+}
+[data-theme="canvas"]:not(.pro) .scroll-exp {
+  left: 28px; right: 28px; bottom: 3px; height: 3px;
+  border-radius: 999px; overflow: hidden; background: rgba(16, 20, 24, .08);
+}
+[data-theme="canvas"] .scroll-exp-fill { background: #00b884 !important; }
+[data-theme="canvas"] .scroll-exp-fill span { display: none; }
+[data-theme="canvas"] .custom-cursor-ring { border-color: #00b884; background: rgba(0, 184, 132, .12); }
+[data-theme="canvas"] .custom-cursor-ring.cursor-hover { border-color: #00b884; background: rgba(0, 184, 132, .22); }
+[data-theme="canvas"] .custom-cursor-dot { background: #00b884; }
+
+/* Frame seleksi kata kunci hero + label + handle sudut (hanya dirender
+ *  saat tema canvas aktif dan PRO mati — lihat Hero). */
+.canvas-frame {
+  position: relative; display: inline-block;
+  border: 1.5px solid #00b884; border-radius: 6px;
+  padding: .02em .22em; margin-left: .08em;
+  background: rgba(0, 184, 132, .06);
+}
+.canvas-frame-label {
+  position: absolute; left: -1.5px; top: -1.5px; transform: translateY(-100%);
+  background: #00b884; color: #fff;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  letter-spacing: .04em; padding: 2px 7px; border-radius: 4px 4px 4px 0;
+  white-space: nowrap; line-height: 1.4;
+}
+.canvas-handle {
+  position: absolute; width: 9px; height: 9px; background: #fff;
+  border: 1.5px solid #00b884; border-radius: 2px;
+}
+.canvas-handle-tl { left: 0; top: 0; transform: translate(-50%, -50%); }
+.canvas-handle-tr { right: 0; top: 0; transform: translate(50%, -50%); }
+.canvas-handle-bl { left: 0; bottom: 0; transform: translate(-50%, 50%); }
+.canvas-handle-br { right: 0; bottom: 0; transform: translate(50%, 50%); }
+.canvas-kw { display: inline-block; }
+.canvas-kw-solid { color: var(--color-ink); }
+.canvas-kw-outline { color: transparent; -webkit-text-stroke: 2px var(--color-ink); }
+.canvas-kw-mono { font-family: var(--font-mono); font-weight: 700; letter-spacing: -.04em; }
+.canvas-kw-pixel { font-family: "VT323", monospace; font-size: 1.12em; letter-spacing: .01em; }
+.canvas-fig-label {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase; color: #00a376;
+  margin-bottom: .9rem;
+}
+.canvas-cursor-tag { animation: canvas-float 3.6s ease-in-out infinite; }
+.canvas-cursor-name {
+  margin-left: 2px; margin-top: 10px; background: #00b884; color: #fff;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px; line-height: 1.5;
+}
+@keyframes canvas-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
 /* Mode PRO: tampilan bersih untuk klien korporat — satu klik di navbar
  *  meredam tema game jadi rapi: tanpa langit pixel, judul solid tanpa
  *  gradasi, tombol datar, kartu solid tanpa blur, awan & gradasi
@@ -365,6 +523,12 @@ body { font-family: var(--font-sans); color: var(--color-ink); }
   text-align: center;
 }
 .btn-game:hover { filter: brightness(1.06); }
+/* .btn-game di atas (CSS tak ber-layer) mengalahkan utilitas Tailwind
+ * ber-layer .hidden — tombol GAME navbar harus tetap sembunyi di HP
+ * (menu seluler sudah punya tautan ⚔ GAME sendiri). */
+@media (max-width: 639px) {
+  .btn-game.hidden { display: none; }
+}
 .btn-game:active { transform: translate(2px, 3px); box-shadow: 0 1px 0 var(--color-ink), inset 0 2px 0 rgba(255,255,255,.35); }
 .btn-game:disabled { opacity: .45; filter: grayscale(.5); cursor: not-allowed; transform: none; }
 /* Varian warna tombol (sesuai UI kit: hijau=main, biru=info, kuning=sekunder,
@@ -432,7 +596,7 @@ body { font-family: var(--font-sans); color: var(--color-ink); }
 .confetti-bit { position: fixed; top: -4vh; z-index: 90; pointer-events: none; animation: confetti-fall linear forwards; }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim-blink, .anim-floaty, .anim-fade-up, .anim-mascot-pop, .anim-heart-rise, .anim-mascot-talk, .type-caret { animation: none !important; }
+  .anim-blink, .anim-floaty, .anim-fade-up, .anim-mascot-pop, .anim-heart-rise, .anim-mascot-talk, .type-caret, .canvas-cursor-tag { animation: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .bar-seg > i { transition: none; }
   html { scroll-behavior: auto; }

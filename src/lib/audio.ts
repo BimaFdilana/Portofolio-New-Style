@@ -55,7 +55,7 @@ export const sfx = {
 /** Bunyi klik khas tiap tema — dipakai SFX klik global (lihat App).
  *  Semua lewat tone(), jadi tetap patuh mute global dan hanya berbunyi
  *  setelah gestur pengguna. */
-export type ThemeSound = 'game' | 'terminal' | 'retro' | 'neon' | 'space' | 'solarized'
+export type ThemeSound = 'game' | 'terminal' | 'retro' | 'neon' | 'space' | 'solarized' | 'canvas'
 const THEME_CLICKS: Record<ThemeSound, () => void> = {
   game: () => tone(620, 0.06, 'square', 0.35),
   terminal: () => { tone(1400, 0.02, 'square', 0.22); tone(1800, 0.02, 'square', 0.18, 0.03) },
@@ -63,6 +63,8 @@ const THEME_CLICKS: Record<ThemeSound, () => void> = {
   neon: () => tone(1400, 0.09, 'sawtooth', 0.35, 0, 300),
   space: () => tone(900, 0.16, 'sine', 0.4, 0, 180),
   solarized: () => tone(980, 0.03, 'sine', 0.2),
+  // Canvas: pop lembut seperti memilih frame di design tool.
+  canvas: () => { tone(520, 0.05, 'sine', 0.3, 0, 880); tone(1040, 0.04, 'sine', 0.16, 0.04) },
 }
 export function themeClick(theme: ThemeSound) { (THEME_CLICKS[theme] ?? THEME_CLICKS.game)() }
 
@@ -83,6 +85,8 @@ const BGM_THEMES: Record<ThemeSound, { melody: number[]; bass: number[]; interva
   terminal: { melody: [220, 220, 330, 220, 196, 220, 262, 220], bass: [110, 110, 131, 110], interval: 300, wave: 'triangle', vol: 0.07, bassVol: 0.09 },
   neon: { melody: [523, 659, 784, 1047, 784, 659, 784, 1047], bass: [131, 165, 196, 131], interval: 160, wave: 'square', vol: 0.08, bassVol: 0.10 },
   space: { melody: [392, 494, 587, 494, 440, 587, 659, 587, 523, 587, 659, 784], bass: [98, 123, 147, 123], interval: 480, wave: 'sine', vol: 0.12, bassVol: 0.10 },
+  // Canvas: ringan & lapang — pentatonik mayor, sine lembut, tempo santai.
+  canvas: { melody: [523, 587, 659, 784, 659, 587, 523, 440, 523, 659, 880, 784], bass: [131, 147, 165, 147], interval: 330, wave: 'sine', vol: 0.09, bassVol: 0.08 },
 }
 let bgmTimer: number | null = null
 let bgmStep = 0

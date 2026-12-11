@@ -34,7 +34,7 @@ export function Inventory() {
   const { skills } = useContent()
   return (
     <section id="skills" className="max-w-6xl mx-auto px-3 sm:px-4 py-20">
-      <Reveal><SectionTitle icon="🎒" a={t('skills.title.a')} b={t('skills.title.b')} accent="green" /></Reveal>
+      <Reveal><SectionTitle icon="🎒" a={t('skills.title.a')} b={t('skills.title.b')} accent="green" fig="FIG 01 · INVENTORY" /></Reveal>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {skills.map((cat, ci) => (
           <Reveal key={ci} delay={ci * 90} className="h-full">
@@ -57,7 +57,7 @@ export function Dungeons() {
   const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
   return (
     <section id="projects" className="max-w-6xl mx-auto px-3 sm:px-4 py-20">
-      <Reveal><SectionTitle icon="🏰" a={t('projects.title.a')} b={t('projects.title.b')} accent="red" /></Reveal>
+      <Reveal><SectionTitle icon="🏰" a={t('projects.title.a')} b={t('projects.title.b')} accent="red" fig="FIG 02 · DUNGEONS" /></Reveal>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {shown.map((p, i) => {
           const idx = (page - 1) * PER_PAGE + i
@@ -108,7 +108,7 @@ export function Relics() {
   const cert = view !== null ? certificates[view] : null
   return (
     <section id="certs" className="max-w-6xl mx-auto px-3 sm:px-4 py-20">
-      <Reveal><SectionTitle icon="🏆" a={t('certs.title.a')} b={t('certs.title.b')} accent="gold" /></Reveal>
+      <Reveal><SectionTitle icon="🏆" a={t('certs.title.a')} b={t('certs.title.b')} accent="gold" fig="FIG 03 · RELICS" /></Reveal>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {certificates.map((c, i) => (
           <Reveal key={i} delay={i * 80} className="h-full">
@@ -152,7 +152,7 @@ export function AdventureLog() {
   const { journey } = useContent()
   return (
     <section id="journey" className="max-w-6xl mx-auto px-3 sm:px-4 py-20">
-      <Reveal><SectionTitle icon="📜" a={t('journey.title.a')} b={t('journey.title.b')} accent="blue" /></Reveal>
+      <Reveal><SectionTitle icon="📜" a={t('journey.title.a')} b={t('journey.title.b')} accent="blue" fig="FIG 04 · ADVENTURE LOG" /></Reveal>
       <div className="max-w-3xl mx-auto space-y-5">
         {journey.map((j, i) => (
           <Reveal key={i} delay={i * 70}>
@@ -196,7 +196,7 @@ export function FinalQuest() {
   }
   return (
     <section id="contact" className="max-w-6xl mx-auto px-3 sm:px-4 py-20">
-      <Reveal><SectionTitle icon="⚔️" a={t('contact.title.a')} b={t('contact.title.b')} accent="purple" /></Reveal>
+      <Reveal><SectionTitle icon="⚔️" a={t('contact.title.a')} b={t('contact.title.b')} accent="purple" fig="FIG 05 · FINAL QUEST" /></Reveal>
       <p className="text-center font-extrabold -mt-4 mb-8 bg-parchment/90 dark:bg-night/80 dark:text-parchment inline-block relative left-1/2 -translate-x-1/2 px-5 py-2 border-[3px] border-ink rounded-full shadow-[3px_3px_0_var(--color-ink)]">{t('contact.lead')}</p>
       <div className="grid md:grid-cols-2 gap-6 items-start">
         <div className="grid sm:grid-cols-2 gap-4">

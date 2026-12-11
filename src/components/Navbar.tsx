@@ -46,7 +46,7 @@ export function Navbar() {
   const pick = (id: typeof theme) => { setTheme(id); setThemeOpen(false) }
 
   return (
-    <header className="sticky top-0 z-50 bg-parchment/85 dark:bg-nightdeep/85 backdrop-blur-md border-b-[3px] border-ink dark:border-black shadow-[0_2px_16px_rgba(30,37,71,.15)]">
+    <header className={`site-header${open ? ' site-header-open' : ''} sticky top-0 z-50 bg-parchment/85 dark:bg-nightdeep/85 backdrop-blur-md border-b-[3px] border-ink dark:border-black shadow-[0_2px_16px_rgba(30,37,71,.15)]`}>
       <div className="max-w-6xl mx-auto px-3 sm:px-4 h-[58px] flex items-center gap-2">
         <button className="font-display text-xl sm:text-2xl shrink-0 ml-1 title-chunky" onClick={() => nav('')}>
           {owner.brand}
@@ -63,28 +63,28 @@ export function Navbar() {
 
         <div className="ml-auto flex items-center gap-2">
           <button onClick={toggleBgm} aria-pressed={bgmOn}
-            className="hidden sm:inline-block font-game text-[10px] px-2 py-2 border-[3px] border-ink rounded-[10px] bg-gradient-to-b from-[#ffe066] to-[#ffb800] text-ink shadow-[2px_2px_0_var(--color-ink)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
+            className="nav-chip hidden sm:inline-block font-game text-[10px] px-2 py-2 border-[3px] border-ink rounded-[10px] bg-gradient-to-b from-[#ffe066] to-[#ffb800] text-ink shadow-[2px_2px_0_var(--color-ink)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
             ♪ {bgmOn ? 'ON' : 'OFF'}
           </button>
           {/* Pemilih tema: tombol siklus (ikon + nama tema aktif) + acak + daftar pilih. */}
           <div className="relative flex items-center gap-2">
             <button data-testid="theme-cycle" onClick={cycleTheme} aria-label={t('theme.cycle')} title={t('theme.cycle')}
-              className="flex items-center gap-1.5 h-[34px] px-2 border-[3px] border-ink rounded-[10px] bg-white text-ink shadow-[2px_2px_0_var(--color-ink)] font-game text-[10px] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
+              className="nav-chip flex items-center gap-1.5 h-[34px] px-2 border-[3px] border-ink rounded-[10px] bg-white text-ink shadow-[2px_2px_0_var(--color-ink)] font-game text-[10px] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
               <span aria-hidden>{current.icon}</span>
               <span className="hidden sm:inline">{themeSource !== 'saved' ? '🎲 ' : ''}{t(current.nameKey as never)}</span>
             </button>
             <button data-testid="theme-shuffle" onClick={shuffleTheme} aria-label={t('theme.shuffle')} title={t('theme.shuffle')}
-              className="w-[34px] h-[34px] border-[3px] border-ink rounded-[10px] bg-white text-base shadow-[2px_2px_0_var(--color-ink)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
+              className="nav-chip w-[34px] h-[34px] border-[3px] border-ink rounded-[10px] bg-white text-base shadow-[2px_2px_0_var(--color-ink)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
               🎲
             </button>
             <button data-testid="theme-picker" onClick={() => setThemeOpen(o => !o)} aria-expanded={themeOpen} aria-label={t('theme.pick')} title={t('theme.pick')}
-              className="hidden sm:flex w-[34px] h-[34px] items-center justify-center border-[3px] border-ink rounded-[10px] bg-white text-ink shadow-[2px_2px_0_var(--color-ink)] font-game text-[10px] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
+              className="nav-chip hidden sm:flex w-[34px] h-[34px] items-center justify-center border-[3px] border-ink rounded-[10px] bg-white text-ink shadow-[2px_2px_0_var(--color-ink)] font-game text-[10px] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none">
               ▾
             </button>
             {themeOpen && (
               <>
                 <div className="fixed inset-0 z-[70]" onClick={() => setThemeOpen(false)} aria-hidden />
-                <div className="absolute right-0 top-[calc(100%+10px)] z-[80] w-60 bg-parchment dark:bg-night border-[3px] border-ink rounded-2xl shadow-[5px_5px_0_var(--color-ink)] p-2" role="menu" aria-label={t('theme.pick')}>
+                <div className="theme-menu absolute right-0 top-[calc(100%+10px)] z-[80] w-60 bg-parchment dark:bg-night border-[3px] border-ink rounded-2xl shadow-[5px_5px_0_var(--color-ink)] p-2" role="menu" aria-label={t('theme.pick')}>
                   {THEMES.map(th => (
                     <button key={th.id} data-testid={`theme-option-${th.id}`} role="menuitemradio" aria-checked={theme === th.id}
                       onClick={() => pick(th.id)}
@@ -105,10 +105,10 @@ export function Navbar() {
             )}
           </div>
           <button onClick={togglePro} aria-pressed={pro} aria-label={pro ? t('nav.gameMode') : t('nav.pro')}
-            className={`font-game text-[10px] px-2 py-2 border-[3px] border-ink rounded-[10px] shadow-[2px_2px_0_var(--color-ink)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none ${pro ? 'bg-gradient-to-b from-[#ffe066] to-[#ffb800] text-ink' : 'bg-gradient-to-b from-[#c084fc] to-[#8b5cf6] text-white'}`}>
+            className={`nav-chip font-game text-[10px] px-2 py-2 border-[3px] border-ink rounded-[10px] shadow-[2px_2px_0_var(--color-ink)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none ${pro ? 'bg-gradient-to-b from-[#ffe066] to-[#ffb800] text-ink' : 'bg-gradient-to-b from-[#c084fc] to-[#8b5cf6] text-white'}`}>
             {pro ? t('nav.gameMode') : t('nav.pro')}
           </button>
-          <div className="flex border-[3px] border-ink rounded-[10px] shadow-[2px_2px_0_var(--color-ink)] overflow-hidden" role="group" aria-label="Language">
+          <div className="nav-chip flex border-[3px] border-ink rounded-[10px] shadow-[2px_2px_0_var(--color-ink)] overflow-hidden" role="group" aria-label="Language">
             {(['id', 'en'] as const).map(l => (
               <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
                 className={`font-game text-[10px] px-2 py-2 ${lang === l ? 'bg-terra text-white' : 'bg-white text-ink'}`}>
@@ -119,12 +119,12 @@ export function Navbar() {
           <Link to="/game" className="btn-game btn-red hidden sm:inline-block" aria-label="Play mini dungeon">
             ⚔ {t('nav.game')}
           </Link>
-          <button className="md:hidden border-[3px] border-ink rounded-[10px] bg-white px-2 py-1 shadow-[2px_2px_0_var(--color-ink)]"
+          <button className="nav-chip md:hidden border-[3px] border-ink rounded-[10px] bg-white px-2 py-1 shadow-[2px_2px_0_var(--color-ink)]"
             onClick={() => setOpen(o => !o)} aria-expanded={open} aria-label="Menu">☰</button>
         </div>
       </div>
       {open && (
-        <nav className="md:hidden border-t-[3px] border-ink bg-parchment dark:bg-nightdeep px-4 py-3 flex flex-col gap-3" aria-label="Menu seluler">
+        <nav className="mobile-menu md:hidden border-t-[3px] border-ink bg-parchment dark:bg-nightdeep px-4 py-3 flex flex-col gap-3" aria-label="Menu seluler">
           {LINKS.map(l => (
             <button key={l.key} className={`font-game text-[13px] text-left ${active === l.hash ? 'text-terra' : ''}`}
               onClick={() => nav(l.hash)}>{active === l.hash ? '▶ ' : ''}{t(l.key as never)}</button>

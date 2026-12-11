@@ -4,7 +4,7 @@ import type { ThemeId } from '../lib/themes'
 
 /* Ikon judul section per tema — tiap tema punya alfabet ikonnya sendiri
  *  (terminal: prompt ASCII, neon: glif HUD, space: ikon misi, solarized:
- *  tanda kode). Game/dark/retro memakai emoji asli. */
+ *  tanda kode, canvas: glif design tool). Game/retro memakai emoji asli. */
 const THEME_ICONS: Record<ThemeId, Record<string, string>> = {
   game: {},
   terminal: { '🎒': '$', '🏰': '>', '🏆': '#', '📜': '~', '⚔️': '&' },
@@ -12,6 +12,7 @@ const THEME_ICONS: Record<ThemeId, Record<string, string>> = {
   neon: { '🎒': '⬡', '🏰': '⬢', '🏆': '⬣', '📜': '≣', '⚔️': '✦' },
   space: { '🎒': '🛰️', '🏰': '🌌', '🏆': '🪐', '📜': '📡', '⚔️': '🚀' },
   solarized: { '🎒': '{}', '🏰': '[]', '🏆': '()', '📜': '//', '⚔️': '->' },
+  canvas: { '🎒': '▦', '🏰': '⛶', '🏆': '✦', '📜': '⌖', '⚔️': '➤' },
 }
 
 /* Satu warna aksen per section: lencana judul + garis bawah memakai
@@ -26,11 +27,14 @@ const ACCENTS = {
 } as const
 export type Accent = keyof typeof ACCENTS
 
-export function SectionTitle({ icon, a, b, accent = 'gold' }: { icon: string; a: string; b: string; accent?: Accent }) {
-  const { theme } = useApp()
+export function SectionTitle({ icon, a, b, accent = 'gold', fig }: { icon: string; a: string; b: string; accent?: Accent; fig?: string }) {
+  const { theme, pro } = useApp()
   const shown = THEME_ICONS[theme]?.[icon] ?? icon
   return (
     <div className="text-center mb-10">
+      {theme === 'canvas' && !pro && fig && (
+        <p className="canvas-fig-label" aria-hidden>{fig}</p>
+      )}
       <span className={`section-badge inline-block bg-gradient-to-b ${ACCENTS[accent]} text-ink border-[3px] border-ink rounded-2xl shadow-[4px_4px_0_var(--color-ink)] px-3 py-2 text-xl leading-none`}>{shown}</span>
       <h2 className="font-display text-3xl sm:text-5xl mt-5 leading-tight">
         <span className="title-chunky">{a}</span>{' '}

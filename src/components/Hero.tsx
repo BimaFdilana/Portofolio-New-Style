@@ -1,16 +1,41 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../lib/store'
 import { useContent } from '../lib/content'
 import { useInView } from '../lib/useInView'
 import { DialogBox, Hearts } from './ui'
 
+/** Kata kunci hero tema Canvas: "BIMA" di dalam frame seleksi mint
+ *  ala design tool (handle sudut + label "Frame · Developer"), gayanya
+ *  berganti-ganti solid → outline → monospace → pixel. Reduced-motion:
+ *  diam di gaya solid. */
+const KW_STYLES = ['solid', 'outline', 'mono', 'pixel'] as const
+function CanvasKeyword({ reduced }: { reduced: boolean }) {
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (reduced) return
+    const id = window.setInterval(() => setI(v => (v + 1) % KW_STYLES.length), 1600)
+    return () => window.clearInterval(id)
+  }, [reduced])
+  return (
+    <span className="canvas-frame">
+      <span className="canvas-frame-label" aria-hidden>Frame · Developer</span>
+      <span className={`canvas-kw canvas-kw-${KW_STYLES[i]}`}>BIMA</span>
+      <span className="canvas-handle canvas-handle-tl" aria-hidden />
+      <span className="canvas-handle canvas-handle-tr" aria-hidden />
+      <span className="canvas-handle canvas-handle-bl" aria-hidden />
+      <span className="canvas-handle canvas-handle-br" aria-hidden />
+    </span>
+  )
+}
+
 /** Hero: panel karakter ber-parallax ringan (bergerak lebih lambat dari
  *  scroll) + awan yang melayang dengan kecepatan berbeda — memberi
  *  kedalaman tanpa gambar baru. Bar EXP terisi animasi saat terlihat.
  *  Tanpa reduced-motion: semua diam. */
 export function Hero() {
-  const { t, lang } = useApp()
+  const { t, lang, theme, pro } = useApp()
+  const canvas = theme === 'canvas' && !pro
   const { owner, projects, certificates } = useContent()
   const { ref: expRef, inView: expInView } = useInView<HTMLDivElement>()
   const asideWrapRef = useRef<HTMLDivElement>(null)
@@ -49,14 +74,24 @@ export function Hero() {
           className={`hero-cloud pointer-events-none absolute select-none ${c.size} ${c.opacity} will-change-transform`}
           style={{ top: c.top, left: c.left }}>☁️</span>
       ))}
+      {canvas && (
+        <span className="canvas-cursor-tag pointer-events-none absolute right-[5%] top-6 z-10 hidden select-none items-start sm:flex" aria-hidden>
+          <svg width="14" height="18" viewBox="0 0 14 18" className="shrink-0 drop-shadow-[0_1px_2px_rgba(16,20,24,.25)]">
+            <path d="M1.5 1.5 L12.5 9 L7.6 10.4 L10 16 L7.2 17.3 L4.7 11.6 L1.5 15 Z" fill="#00b884" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
+          </svg>
+          <span className="canvas-cursor-name">@bima</span>
+        </span>
+      )}
       <div className="anim-fade-up">
-        <span className="inline-block bg-gradient-to-b from-[#ffe066] to-[#ffb800] text-ink border-[3px] border-ink rounded-full font-game text-[10px] sm:text-xs px-4 py-2 shadow-[3px_3px_0_var(--color-ink)]">
+        <span className="hero-badge inline-block bg-gradient-to-b from-[#ffe066] to-[#ffb800] text-ink border-[3px] border-ink rounded-full font-game text-[10px] sm:text-xs px-4 py-2 shadow-[3px_3px_0_var(--color-ink)]">
           {t('hero.badge')}
         </span>
         <h1 className="font-display text-4xl sm:text-6xl leading-[1.15] mt-5 text-ink dark:text-parchment"
-          style={{ filter: 'drop-shadow(0 3px 0 rgba(30,37,71,.85))' }}>
+          style={canvas ? undefined : { filter: 'drop-shadow(0 3px 0 rgba(30,37,71,.85))' }}>
           {t('hero.hi')}{' '}
-          <span className="title-chunky" style={{ filter: 'none' }}>BIMA</span>
+          {canvas
+            ? <CanvasKeyword reduced={reduced} />
+            : <span className="title-chunky" style={{ filter: 'none' }}>BIMA</span>}
         </h1>
         <DialogBox text={t('hero.dialog')} className="mt-6 max-w-xl" />
         <div className="mt-6 flex items-center gap-4 flex-wrap">
@@ -67,7 +102,7 @@ export function Hero() {
           <a href="#contact" className="btn-game btn-night">{t('hero.battleMe')}</a>
           <a href={owner.cvUrl} className="btn-game btn-blue" download>{t('hero.cv')}</a>
         </div>
-        <p className="inline-flex mt-6 bg-parchment/95 dark:bg-night/95 border-[3px] border-ink rounded-full px-4 py-2 shadow-[3px_3px_0_var(--color-ink)] font-extrabold text-sm gap-4 flex-wrap">
+        <p className="hero-social inline-flex mt-6 bg-parchment/95 dark:bg-night/95 border-[3px] border-ink rounded-full px-4 py-2 shadow-[3px_3px_0_var(--color-ink)] font-extrabold text-sm gap-4 flex-wrap">
           <a className="hover:text-terra" href={owner.github} target="_blank" rel="noreferrer">● GitHub</a>
           <a className="hover:text-terra" href={owner.linkedin} target="_blank" rel="noreferrer">● LinkedIn</a>
           <a className="hover:text-terra" href={owner.instagram} target="_blank" rel="noreferrer">● Instagram</a>
@@ -80,7 +115,7 @@ export function Hero() {
             { v: String(certificates.length), k: 'hero.stats.certs' },
             { v: '100', k: 'hero.stats.companies' },
           ].map(s => (
-            <div key={s.k} className="bg-parchment/95 dark:bg-night/95 border-[3px] border-ink rounded-2xl px-4 py-3 shadow-[3px_3px_0_var(--color-ink)] text-center min-w-[104px] flex-1 sm:flex-none">
+            <div key={s.k} className="hero-stat bg-parchment/95 dark:bg-night/95 border-[3px] border-ink rounded-2xl px-4 py-3 shadow-[3px_3px_0_var(--color-ink)] text-center min-w-[104px] flex-1 sm:flex-none">
               <p className="font-display text-2xl leading-none">{s.v}</p>
               <p className="font-game text-[9px] mt-2 leading-relaxed">{t(s.k as never)}</p>
             </div>

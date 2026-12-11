@@ -1,6 +1,6 @@
 import type { MsgKey } from './i18n'
 
-/** Sistem tema portofolio: 6 tema (game + 5 tema baru).
+/** Sistem tema portofolio: 7 tema (game + 6 tema lain).
  *
  *  - Pilihan eksplisit pengunjung disimpan di localStorage 'theme' dan
  *    SELALU menang.
@@ -8,8 +8,9 @@ import type { MsgKey } from './i18n'
  *    disimpan di sessionStorage 'theme-session' (BUKAN localStorage,
  *    karena undian bukan pilihan).
  *  - Migrasi: nilai lama 'light' → 'game', 'dark' → 'terminal'
- *    (tema Dark lama dihapus; pengalaman gelap = Terminal/CLI). */
-export type ThemeId = 'game' | 'terminal' | 'retro' | 'neon' | 'space' | 'solarized'
+ *    (tema Dark lama dihapus; pengalaman gelap = Terminal/CLI).
+ *  - Canvas adalah tema TERANG (seperti game): tidak memakai kelas .dark. */
+export type ThemeId = 'game' | 'terminal' | 'retro' | 'neon' | 'space' | 'solarized' | 'canvas'
 
 export const THEMES: { id: ThemeId; icon: string; nameKey: MsgKey }[] = [
   { id: 'game', icon: '🎮', nameKey: 'theme.game' },
@@ -18,6 +19,7 @@ export const THEMES: { id: ThemeId; icon: string; nameKey: MsgKey }[] = [
   { id: 'neon', icon: '⚡', nameKey: 'theme.neon' },
   { id: 'space', icon: '🚀', nameKey: 'theme.space' },
   { id: 'solarized', icon: '{}', nameKey: 'theme.solarized' },
+  { id: 'canvas', icon: '🎨', nameKey: 'theme.canvas' },
 ]
 
 export const THEME_POOL: ThemeId[] = THEMES.map(t => t.id)
@@ -33,6 +35,7 @@ export const THEME_COLORS: Record<ThemeId, string> = {
   neon: '#050508',
   space: '#030712',
   solarized: '#002b36',
+  canvas: '#fbfbf9',
 }
 
 export function isValidTheme(v: string | null): v is ThemeId {
@@ -59,7 +62,7 @@ export function pickRandomTheme(exclude?: ThemeId): ThemeId {
 export function applyThemeToDocument(id: ThemeId) {
   const root = document.documentElement
   root.setAttribute('data-theme', id)
-  root.classList.toggle('dark', id !== 'game')
+  root.classList.toggle('dark', DARK_THEMES.includes(id))
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) meta.setAttribute('content', THEME_COLORS[id])
 }
